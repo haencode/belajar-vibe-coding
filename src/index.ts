@@ -1,0 +1,20 @@
+import { Elysia } from "elysia";
+import { healthRoutes } from "./routes/health";
+
+const port = Number(process.env.PORT ?? 3000);
+
+export const app = new Elysia()
+  .get("/", () => ({
+    status: "ok",
+    message: "ElysiaJS + Drizzle + MySQL backend is running",
+  }))
+  .use(healthRoutes);
+
+if (import.meta.main) {
+  app.listen(port);
+  console.log(
+    `Server running at http://${app.server?.hostname}:${app.server?.port}`,
+  );
+}
+
+export type App = typeof app;
